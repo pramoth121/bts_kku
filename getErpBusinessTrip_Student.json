@@ -36,6 +36,13 @@
         "operationId": "getERPBusinessTripData",
         "parameters": [
           {
+            "name": "v",
+            "in": "query",
+            "description": "view",
+            "required": true,
+            "type": "string"
+          },
+          {
             "name": "u",
             "in": "query",
             "description": "Username",
