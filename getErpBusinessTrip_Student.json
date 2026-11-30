@@ -1,0 +1,158 @@
+
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "ERP Business Trip API",
+    "description": "API for retrieving ERP Business Trip data",
+    "version": "1.0.0"
+  },
+  "host": "api-portal-int.su.ac.th",
+  "basePath": "/WebService",
+  "schemes": [
+    "https"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "securityDefinitions": {
+    "BasicAuth": {
+      "type": "basic",
+      "description": "Basic Authentication"
+    }
+  },
+  "security": [
+    {
+      "BasicAuth": []
+    }
+  ],
+  "paths": {
+    "/api_ERPBusinessTrip_getdata.php": {
+      "get": {
+        "tags": [
+          "ERP Business Trip"
+        ],
+        "summary": "Get ERP Business Trip Data",
+        "description": "Retrieve student information",
+        "operationId": "getERPBusinessTripData",
+        "parameters": [
+          {
+            "name": "u",
+            "in": "query",
+            "description": "Username",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "fname",
+            "in": "query",
+            "description": "First Name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "lname",
+            "in": "query",
+            "description": "Last Name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "stdcode",
+            "in": "query",
+            "description": "Student Code",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Student"
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Student": {
+      "type": "object",
+      "properties": {
+        "STUDENTCODE": {
+          "type": "string",
+          "example": "630710316"
+        },
+        "PREFIXNAME": {
+          "type": "string",
+          "example": "นางสาว"
+        },
+        "NAME": {
+          "type": "string",
+          "example": "คีตภัทร"
+        },
+        "SURNAME": {
+          "type": "string",
+          "example": "แก้วพลงาม"
+        },
+        "CITIZEN": {
+          "type": "string",
+          "example": "1319900823376"
+        },
+        "STUDENTSTATUS": {
+          "type": "string",
+          "example": "40"
+        },
+        "STUDENTSEX": {
+          "type": "string",
+          "example": "หญิง"
+        },
+        "PROGRAM_CODE": {
+          "type": "string",
+          "example": "1070760"
+        },
+        "LEVEL": {
+          "type": "string",
+          "example": "1"
+        },
+        "FACULTY": {
+          "type": "string",
+          "example": "7"
+        },
+        "CAMPUS": {
+          "type": "string",
+          "example": "2"
+        },
+        "STUDENTEMAILSU": {
+          "type": "string",
+          "example": "KAEOPHONNGAM_K@SU.AC.TH"
+        },
+        "PHONE": {
+          "type": "string",
+          "example": "0930524306"
+        },
+        "APPROVEDATE": {
+          "type": "string",
+          "format": "date",
+          "example": "2025-12-09"
+        },
+        "ETL_DATE": {
+          "type": "string",
+          "example": "2026-11-24 21:11:56.703"
+        }
+      }
+    }
+  }
+}
